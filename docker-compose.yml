@@ -1,18 +1,20 @@
 services:
-  mysql_db:
+  mysql:
     image: mysql:8.0
+    ports:
+      - "3307:3306" # Mapea el puerto 3306 de tu PC al 3306 del contenedor
     environment:
+      MYSQL_DATABASE: supermercado_operaciones
       MYSQL_ROOT_PASSWORD: root
     volumes:
-      - ./init-scripts:/docker-entrypoint-initdb.d
-    ports:
-      - "3306:3306"
+      - ./init-scripts/mysql_init.sql:/docker-entrypoint-initdb.d/init.sql
 
-  postgres_db:
-    image: postgres:15
+  postgres:
+    image: postgres:17
+    ports:
+      - "5444:5432" # Mapea el puerto 5432 de tu PC al 5432 del contenedor
     environment:
+      POSTGRES_DB: supermercado_gestion
       POSTGRES_PASSWORD: 123456
     volumes:
-      - ./init-scripts:/docker-entrypoint-initdb.d
-    ports:
-      - "5432:5432"
+      - ./init-scripts/init_postgres.sql:/docker-entrypoint-initdb.d/init.sql
